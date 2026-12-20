@@ -67,7 +67,7 @@ jobs:
       - name: Store latest hash
         if: steps.compare_hashes.outputs.changed == 'true'
         run: |
-          echo "${{ steps.get_sha.outputs.latest_sha }}" > .github/LAST_K8S_DOCS_COMMIT
+          echo "${{ steps.latest_commit_hash.outputs.latest_sha }}" > .github/LAST_K8S_DOCS_COMMIT
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .github/LAST_K8S_DOCS_COMMIT
