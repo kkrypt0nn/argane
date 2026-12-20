@@ -26,8 +26,7 @@ important side, this includes:
 Pull requests are the best way to propose changes to the codebase. We actively welcome your pull requests:
 
 1. Fork the repo and create your branch from `main`.
-2. Keep consistency with the current state of the codebase, this includes but is not limited to naming convention,
-   Discord embeds, etc.
+2. Keep consistency with the current state of the codebase, this includes but is not limited to naming convention, file names, etc.
 3. Format the Go code you've edited with **gofmt** and all others with the **Prettier** formatter.
 4. Sort the imports.
 5. Issue that pull request!
@@ -38,7 +37,7 @@ This project uses [`Conventional Commits 1.0.0`](https://conventionalcommits.org
 **must** follow the same convention or your contributions will be ignored, refused or assigned to another user or
 maintainer.
 
-It would be more than welcome to keep your contributions as a single commit rather than, for examples, 20 `"fix: Stuff"`
+It would be more than welcome to keep your contributions as a single commit rather than, for examples, 20 `"fix: stuff"`
 commits in-between. You may use multiple commits if you believe the changes made in these commits have nothing, or close
 to nothing, in common - feel free to ask a maintainer on whether it should be a single commit or not.
 

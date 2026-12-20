@@ -6,10 +6,23 @@
     ":gitSignOff",
     "group:allNonMajor"
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
+  "assignees": ["kkrypt0nn"],
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Renovate Dashboard 🤖"
+  },
   "minimumReleaseAge": "7 days",
   "rangeStrategy": "pin",
   "rebaseWhen": "conflicted",
-  "schedule": ["on friday and saturday"]
+  "schedule": ["on friday and saturday"],
+
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/.*\\.ya?ml$/"],
+      "matchStrings": ["go-version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "golang",
+      "datasourceTemplate": "golang-version"
+    }
+  ]
 }

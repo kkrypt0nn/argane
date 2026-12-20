@@ -34,19 +34,24 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
 
-      - name: Update latest-version and generate docs
+      - name: Generate docs and update latest version everywhere
         run: |
-          echo "${VERSION_NO_V}" > ./www/public/latest-version
-
           make gendoc
+
+          cd www
+          echo "${VERSION_NO_V}" > ./public/latest-version
+          npm version "${VERSION_NO_V}" --no-git-tag-version
+          cd ..
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet; then
             git add www/public/latest-version
+            git add www/package.json
+            git add www/package-lock.json
             git add www/src/content/docs/commands/
             git add www/src/content/docs/rules/
-            git commit -m "chore: Update latest version to ${VERSION_NO_V}"
+            git commit -m "chore: update version to ${VERSION_NO_V}"
             git push origin HEAD
           fi
         env:
@@ -62,9 +67,9 @@ jobs:
           VERSION: ${{ inputs.version }}
 
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.3
+          go-version: 1.27.5
 
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
@@ -75,13 +80,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_TOKEN }}
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

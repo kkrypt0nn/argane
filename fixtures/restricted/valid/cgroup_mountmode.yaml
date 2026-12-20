@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: cgroup-mountoptions
+      securityContext:
+        cgroupOptions:
+          mountMode: ReadOnly
+---
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: cgroup-mountoptions
