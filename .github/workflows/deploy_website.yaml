@@ -13,6 +13,6 @@ permissions:
 
 jobs:
   deploy:
-    uses: kkrypt0nn/actions/.github/workflows/deploy_website.yaml@764909eeff7c880e26da91d6f31a208fdb45d57b # v0.2.0
+    uses: kkrypt0nn/actions/.github/workflows/deploy_website.yaml@df1c263102868d9e463527f39bec093850ae882a # v0.3.0
     with:
       working-directory: ./www
